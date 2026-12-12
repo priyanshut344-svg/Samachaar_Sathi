@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --bg:#FFFFFF; --fg:#222222; --muted:#6B6B6B; --rule:#D9D9D9; --soft:#F5F5F3; }
+.dark { --bg:#121212; --fg:#ECECEC; --muted:#9A9A9A; --rule:#333333; --soft:#1B1B1B; }
+
+body { background: var(--bg); color: var(--fg); }
+:focus-visible { outline: 2px solid #FF9933; outline-offset: 2px; }
+
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-track { display: flex; width: max-content; animation: ticker 120s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ticker { overflow-x: auto; }
+  .ticker-track { animation: none; }
+}
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
